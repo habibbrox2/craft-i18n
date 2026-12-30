@@ -245,6 +245,68 @@ size = 35149
 licence = "GPL-3.0-only"
 class = "Download-only"
 
+[[file]]
+locale = "bn-BD"
+kind = "spelling-aff"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/91d84b3620d01fd5b20d20f8539d12f961df78d3/usr/share/hunspell/bn_IN.aff"
+commit = "91d84b3620d01fd5b20d20f8539d12f961df78d3"
+sha256 = "40b36881fecd46067f5bea1f62b2a99f059babd9ca8ffe0d2d40e9ac4b3fda9f"
+size = 125432
+licence = "GPL-3.0-only"
+class = "Download-only"
+name = "বাংলা"
+
+[[file]]
+locale = "bn-BD"
+kind = "spelling-dic"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/80cd740cbb4cdebb798427f5538128064abbb084/usr/share/hunspell/bn_IN.dic"
+commit = "80cd740cbb4cdebb798427f5538128064abbb084"
+sha256 = "cfc78b361861a726d22f0654d7c4e0b47f843c4a9e8b605c4c99e91ea683e116"
+size = 2237684
+licence = "GPL-3.0-only"
+class = "Download-only"
+
+[[file]]
+locale = "bn-BD"
+kind = "licence"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/80cd740cbb4cdebb798427f5538128064abbb084/LICENSE"
+commit = "80cd740cbb4cdebb798427f5538128064abbb084"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+size = 35149
+licence = "GPL-3.0-only"
+class = "Download-only"
+
+[[file]]
+locale = "bn-IN"
+kind = "spelling-aff"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/91d84b3620d01fd5b20d20f8539d12f961df78d3/usr/share/hunspell/bn_IN.aff"
+commit = "91d84b3620d01fd5b20d20f8539d12f961df78d3"
+sha256 = "40b36881fecd46067f5bea1f62b2a99f059babd9ca8ffe0d2d40e9ac4b3fda9f"
+size = 125432
+licence = "GPL-3.0-only"
+class = "Download-only"
+name = "বাংলা"
+
+[[file]]
+locale = "bn-IN"
+kind = "spelling-dic"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/80cd740cbb4cdebb798427f5538128064abbb084/usr/share/hunspell/bn_IN.dic"
+commit = "80cd740cbb4cdebb798427f5538128064abbb084"
+sha256 = "cfc78b361861a726d22f0654d7c4e0b47f843c4a9e8b605c4c99e91ea683e116"
+size = 2237684
+licence = "GPL-3.0-only"
+class = "Download-only"
+
+[[file]]
+locale = "bn-IN"
+kind = "licence"
+url = "https://raw.githubusercontent.com/shantanuo/gamabhana/80cd740cbb4cdebb798427f5538128064abbb084/LICENSE"
+commit = "80cd740cbb4cdebb798427f5538128064abbb084"
+sha256 = "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+size = 35149
+licence = "GPL-3.0-only"
+class = "Download-only"
+
 # bs
 [[file]]
 locale = "bs"
