@@ -11,6 +11,10 @@
     clippy::unreachable
 )]
 
+pub mod bengali;
+pub mod bengali_calendar;
+pub mod bengali_quality;
+pub mod bengali_spell;
 pub mod catalog;
 pub mod locale;
 pub mod packs;

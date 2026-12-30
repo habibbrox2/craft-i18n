@@ -3,8 +3,6 @@
 //! Provides Unicode normalization, digit conversion, and ZWJ/ZWNJ sequence validation
 //! specific to Bengali script used in Bangladesh (bn-BD) and India (bn-IN).
 
-use crate::catalog::unescape;
-
 /// Bengali digits: ০ (0), ১ (1), ২ (2), ৩ (3), ৪ (4), ৫ (5), ৬ (6), ৭ (7), ৮ (8), ９ (9)
 /// Western digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
 const BENGALI_DIGITS: &[char; 10] = &['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '９'];
