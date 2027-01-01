@@ -254,7 +254,7 @@ sha256 = "40b36881fecd46067f5bea1f62b2a99f059babd9ca8ffe0d2d40e9ac4b3fda9f"
 size = 125432
 licence = "GPL-3.0-only"
 class = "Download-only"
-name = "বাংলা"
+name = "বাংলা (বাংলাদেশ)"
 
 [[file]]
 locale = "bn-BD"
@@ -285,7 +285,7 @@ sha256 = "40b36881fecd46067f5bea1f62b2a99f059babd9ca8ffe0d2d40e9ac4b3fda9f"
 size = 125432
 licence = "GPL-3.0-only"
 class = "Download-only"
-name = "বাংলা"
+name = "বাংলা (ভারত)"
 
 [[file]]
 locale = "bn-IN"
