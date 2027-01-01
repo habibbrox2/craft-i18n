@@ -56,7 +56,10 @@ impl Dictionary {
 
     /// Insert or replace all forms of one English term.
     pub fn insert(&mut self, term: Term) {
-        self.terms.entry(term.english.clone()).or_default().push(term);
+        self.terms
+            .entry(term.english.clone())
+            .or_default()
+            .push(term);
     }
 
     /// Look up the forms of one English term.
@@ -138,7 +141,9 @@ pub fn spell_check_word(word: &str, correct: &[String]) -> SpellResult {
         return SpellResult::Ok;
     }
     // No suggestions in the stub; a real integration would use hunspell.
-    SpellResult::Incorrect { suggestions: Vec::new() }
+    SpellResult::Incorrect {
+        suggestions: Vec::new(),
+    }
 }
 
 /// Validate one row of a catalog against a terminology dictionary.

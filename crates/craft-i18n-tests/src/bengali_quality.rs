@@ -110,12 +110,11 @@ pub fn run(catalog_path: &Path) -> Result<Report, String> {
     }
     // Parse line numbers out of catalog problems.
     for i in 0..report.issues.len() {
-        if let Some(lineno) =
-            report.issues[i]
-                .message
-                .split(':')
-                .next()
-                .and_then(|s| s.trim().strip_prefix("line ").and_then(|n| n.parse().ok()))
+        if let Some(lineno) = report.issues[i]
+            .message
+            .split(':')
+            .next()
+            .and_then(|s| s.trim().strip_prefix("line ").and_then(|n| n.parse().ok()))
         {
             report.issues[i].line = lineno;
         }
@@ -257,7 +256,8 @@ mod tests {
     #[test]
     fn save_json_writes() {
         let r = Report::default();
-        let tmp = std::env::temp_dir().join(format!("bengali-quality-test-{}.json", std::process::id()));
+        let tmp =
+            std::env::temp_dir().join(format!("bengali-quality-test-{}.json", std::process::id()));
         save_json(&r, &tmp).unwrap();
         let _ = std::fs::remove_file(&tmp);
     }
