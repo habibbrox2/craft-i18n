@@ -92,7 +92,7 @@ impl Dictionary {
         d.insert(Term {
             english: "Currency".into(),
             bd: "টাকা".into(),
-            in_region: "রুপیه".into(),
+            in_region: "রুপি".into(),
             profile: Profile::Neutral,
         });
         // Capital-city term.

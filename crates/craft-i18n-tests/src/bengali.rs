@@ -1,18 +1,17 @@
 //! Bengali (Bangla) language utility functions.
-//! 
+//!
 //! Provides Unicode normalization, digit conversion, and ZWJ/ZWNJ sequence validation
 //! specific to Bengali script used in Bangladesh (bn-BD) and India (bn-IN).
 
-/// Bengali digits: ০ (0), ১ (1), ২ (2), ৩ (3), ৪ (4), ৫ (5), ৬ (6), ৭ (7), ৮ (8), ９ (9)
-/// Western digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9
-const BENGALI_DIGITS: &[char; 10] = &['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '９'];
-const WESTERN_DIGITS: &[char; 10] = &['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'];
+/// Bengali digits: ০ (0), ১ (1), ২ (2), ৩ (3), ৪ (4), ৫ (5), ৬ (6), ৭ (7), ৮ (8), ৯ (9)
+const BENGALI_DIGITS: &[char; 10] = &['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
 
 /// ZWJ (Zero Width Joiner, U+200D) - used to form conjunct consonants in Bengali
-const ZWJ: char = '\u{200D';
+const ZWJ: char = '\u{200D}';
 /// ZWNJ (Zero Width Non-Joiner, U+200C) - prevents conjunct formation in Bengali
+const ZWNJ: char = '\u{200C}';
 
-/// Check if a character is a Bengali digit (০-９)
+/// Check if a character is a Bengali digit (০-৯)
 pub fn is_bengali_digit(c: char) -> bool {
     c >= '০' && c <= '৯'
 }
@@ -56,10 +55,10 @@ pub fn convert_digits_to_bengali(text: &str) -> String {
 pub fn convert_bengali_to_digits(text: &str) -> String {
     let mut result = String::with_capacity(text.len());
     for c in text.chars() {
-        if let Some(digit) = bengali_to_western(c) {
-            result.push(std::char::from_digit(digit, 10).unwrap());
-        } else {
-            result.push(c);
+        match bengali_to_western(c) {
+            // A Bengali digit always maps to a single ASCII digit, so from_digit is Some.
+            Some(digit) => result.push(char::from_digit(u32::from(digit), 10).unwrap_or(c)),
+            None => result.push(c),
         }
     }
     result
@@ -87,7 +86,7 @@ pub fn has_bengali_digits(text: &str) -> bool {
 /// - Invalid: consecutive ZWJ or ZWNJ without consonants
 pub fn validate_zw_sequences(text: &str) -> Result<(), String> {
     let chars: Vec<char> = text.chars().collect();
-    
+
     for (i, &c) in chars.iter().enumerate() {
         match c {
             ZWJ => {
@@ -95,16 +94,19 @@ pub fn validate_zw_sequences(text: &str) -> Result<(), String> {
                 if i == 0 || i >= chars.len() - 1 {
                     return Err(format!("Invalid ZWJ at position {}: orphaned ZWJ", i + 1));
                 }
-                // Check that both surrounding chars are Bengali consonants or valid for conjunct formation
+                // Both surrounding chars must be Bengali letters for a conjunct.
                 let left = chars[i - 1];
                 let right = chars[i + 1];
                 // ZWJ between two Bengali letters is generally valid
                 // Additional validation can be added for specific conjunct patterns
                 if !is_bengali_letter(left) || !is_bengali_letter(right) {
-                    return Err(format!("Invalid ZWJ at position {}: surrounding characters are not Bengali letters", i + 1));
+                    return Err(format!(
+                        "Invalid ZWJ at position {}: surrounding characters are not Bengali letters",
+                        i + 1
+                    ));
                 }
             }
-            '\u{200C}' => {
+            ZWNJ => {
                 // ZWNJ must be between two characters
                 if i == 0 || i >= chars.len() - 1 {
                     return Err(format!("Invalid ZWNJ at position {}: orphaned ZWNJ", i + 1));
@@ -112,7 +114,10 @@ pub fn validate_zw_sequences(text: &str) -> Result<(), String> {
                 let left = chars[i - 1];
                 let right = chars[i + 1];
                 if !is_bengali_letter(left) || !is_bengali_letter(right) {
-                    return Err(format!("Invalid ZWNJ at position {}: surrounding characters are not Bengali letters", i + 1));
+                    return Err(format!(
+                        "Invalid ZWNJ at position {}: surrounding characters are not Bengali letters",
+                        i + 1
+                    ));
                 }
             }
             _ => {}
@@ -132,15 +137,15 @@ fn is_bengali_letter(c: char) -> bool {
 pub fn validate_bengali_text(text: &str) -> Result<(), String> {
     // Check ZWJ/ZWNJ sequences
     validate_zw_sequences(text)?;
-    
+
     // Check for mixed digit types (both Western and Bengali in same string)
     let has_western = text.chars().any(|c| c.is_ascii_digit());
     let has_bengali = has_bengali_digits(text);
-    
+
     if has_western && has_bengali {
         return Err("String contains both Western and Bengali digits: normalize digits".into());
     }
-    
+
     Ok(())
 }
 
@@ -150,19 +155,15 @@ pub fn bengali_digit_value(c: char) -> Option<u8> {
 }
 
 /// Format a number with Bengali digit conversion and locale-specific formatting
-/// 
+///
 /// For bn-BD: uses lakh (100,000) and crore (10,000,000) terminology
 /// For bn-IN: uses lakh terminology (also used in India)
 pub fn format_number_bengali(n: u64, locale: &str) -> String {
-    let bengali_digits: String = (0..=9)
-        .map(|d| western_to_bengali(d))
-        .collect();
-    
     let mut formatted = n.to_string();
-    
+
     // Convert Western digits to Bengali digits
     formatted = convert_digits_to_bengali(&formatted);
-    
+
     // Add locale-specific grouping
     if locale == "bn-BD" || locale == "bn-IN" {
         // Format with Bengali thousand separators concept
@@ -170,7 +171,7 @@ pub fn format_number_bengali(n: u64, locale: &str) -> String {
         // For simplicity, we just convert digits here
         // Full formatting with grouping can be added later
     }
-    
+
     formatted
 }
 
@@ -225,15 +226,15 @@ mod tests {
         // Valid: ZWJ between two Bengali letters
         let result = validate_zw_sequences("ক\u{200D}রি");
         assert!(result.is_ok(), "Valid ZWJ sequence should pass: {:?}", result);
-        
+
         // Valid: ZWNJ between two Bengali letters
         let result = validate_zw_sequences("ক\u{200C}রি");
         assert!(result.is_ok(), "Valid ZWNJ sequence should pass: {:?}", result);
-        
+
         // Invalid: ZWJ at start
         let result = validate_zw_sequences("\u{200D}ক");
         assert!(result.is_err(), "ZWJ at start should fail: {:?}", result);
-        
+
         // Invalid: ZWNJ at start
         let result = validate_zw_sequences("\u{200C}ক");
         assert!(result.is_err(), "ZWNJ at start should fail: {:?}", result);
@@ -245,7 +246,7 @@ mod tests {
         let result = validate_bengali_text("Hello 5 world");
         // This should pass (only Western digits)
         assert!(result.is_ok(), "Western digits only should pass: {:?}", result);
-        
+
         // Mixed Western and Bengali digits should fail
         let result = validate_bengali_text("Hello ৫ world");
         // This depends on whether we want to allow mixed or not
